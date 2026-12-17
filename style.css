@@ -70,7 +70,7 @@ button,
 .btn {
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: var(--surface);
+  background: #6d1a36;
   color: var(--ink);
   cursor: pointer;
   font: inherit;
@@ -377,14 +377,6 @@ h3 {
   filter: drop-shadow(0 14px 22px rgba(60, 40, 20, 0.16));
 }
 
-.deco img,
-.deco svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 3px;
-}
-
 .deco .tape {
   top: -10px;
 }
@@ -649,9 +641,9 @@ video.rear {
 }
 
 .seg button[aria-pressed="true"] {
-  border-color: var(--ink);
-  background: var(--ink);
-  color: var(--bg);
+  border-color: #ffffff;
+  background: #F7CAD0;
+  color: #ffff;
 }
 
 .seg i {
@@ -675,7 +667,7 @@ video.rear {
 
 .rng input[type="range"] {
   width: 100%;
-  accent-color: var(--accent);
+  accent-color: #6D1A36;
 }
 
 .rng input[type="text"] {
@@ -813,6 +805,7 @@ video.rear {
   .btn {
     min-height: 44px;
   }
+
 
   .seg button {
     padding: 10px 16px;
