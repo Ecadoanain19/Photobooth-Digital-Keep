@@ -806,73 +806,102 @@ video.rear {
     min-height: 44px;
   }
 
-
   .seg button {
-    padding: 10px 16px;
+    padding: 10px 12px;
   }
 
   .nav nav a {
     padding: 12px 4px;
   }
+
+  .rng input[type="range"] {
+    min-height: 44px;
+  }
 }
 
 @media (max-width: 760px) {
   main {
-    padding: 0 16px;
+    padding: 0 18px;
   }
 
   .nav {
-    top: calc(env(safe-area-inset-top, 0px) + 32px);
+    top: calc(env(safe-area-inset-top, 0px) + 8px);
+    padding: 0 10px;
   }
 
   .nav-in {
-    padding: 0 8px 0 18px;
+    width: min(100%, 560px);
+    height: auto;
+    min-height: 56px;
+    padding: 8px 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 8px;
+    border-radius: 22px;
   }
 
   .nav nav a {
-    padding: 0 10px;
-    font-size: 15px;
+    min-height: 36px;
+    padding: 0 9px;
+    font-size: 0.68rem;
   }
 
   .brand {
-    font-size: 1.25rem;
+    min-height: 36px;
+    font-size: 1rem;
+  }
+
+  h2 {
+    font-size: clamp(1.65rem, 7vw, 2.1rem);
+  }
+
+  .sub {
+    margin-bottom: 24px;
+    font-size: clamp(1rem, 4vw, 1.15rem);
+    line-height: 1.45;
   }
 
   .block {
-    padding: 48px 0;
+    padding: 44px 0;
   }
 
   .hero {
-    min-height: calc(100svh - 100px);
-    padding: 40px 16px 96px;
+    min-height: max(520px, calc(100svh - 96px));
+    padding: 32px 18px 84px;
   }
 
   .hero-card {
-    padding: 56px 20px 40px;
+    width: min(560px, 100%);
+    padding: 48px clamp(18px, 6vw, 28px) 36px;
+  }
+
+  .hero h1 {
+    font-size: clamp(1.55rem, 7vw, 2.25rem);
+    letter-spacing: 0.08em;
   }
 
   .tagline {
-    gap: 10px;
-    font-size: 0.95rem;
+    gap: 8px;
+    font-size: 0.9rem;
   }
 
   .tagline::before,
   .tagline::after {
-    width: 24px;
+    width: 18px;
   }
 
   .deco {
-    width: 104px;
+    width: 88px;
   }
 
   .deco-l {
-    top: 6%;
-    left: -28px;
+    top: 4%;
+    left: -24px;
   }
 
   .deco-r {
-    right: -24px;
-    bottom: 6%;
+    right: -20px;
+    bottom: 4%;
   }
 
   .deco-icon {
@@ -888,15 +917,21 @@ video.rear {
     gap: 24px 0;
   }
 
+  .cam,
+  .side,
+  .editor {
+    min-width: 0;
+  }
+
   .booth[data-layout="grid"] {
     grid-template-columns: 1fr;
   }
 
   .side {
     position: static;
-    width: min(240px, 72%);
+    width: min(200px, 60%);
     margin: 0 auto;
-    gap: 20px;
+    gap: 14px;
   }
 
   .booth[data-layout="grid"] .side {
@@ -907,13 +942,26 @@ video.rear {
     margin-top: 0;
   }
 
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .tabs button {
+    min-width: 0;
+    padding-right: 4px;
+    padding-left: 4px;
+  }
+
   .under .primary,
   #dl {
     width: 100%;
   }
 
   .rng {
-    grid-template-columns: 124px 1fr;
+    grid-template-columns: minmax(104px, 0.8fr) minmax(0, 1fr);
+    gap: 8px;
   }
 
   .steps,
@@ -946,12 +994,9 @@ video.rear {
 
 @media (max-width: 480px) {
   .nav-in {
-    height: auto;
-    padding: 12px 10px 8px;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0;
-    border-radius: 28px;
+    padding: 6px 8px;
+    gap: 0 4px;
+    border-radius: 18px;
   }
 
   .nav nav {
@@ -960,12 +1005,95 @@ video.rear {
   }
 
   .nav nav a {
-    padding: 0 10px;
-    font-size: 0.7rem;
+    padding: 0 8px;
+    font-size: 0.66rem;
+    letter-spacing: 0.05em;
+  }
+
+  .brand {
+    font-size: 0.95rem;
+  }
+
+  .block {
+    padding: 36px 0;
+  }
+
+  .hero {
+    padding-right: 14px;
+    padding-left: 14px;
+  }
+
+  .hero-card {
+    padding-top: 42px;
+  }
+
+  .hero h1 {
+    letter-spacing: 0.05em;
+    overflow-wrap: anywhere;
+  }
+
+  .tagline::before,
+  .tagline::after {
+    width: 12px;
+  }
+
+  .scroll {
+    bottom: 20px;
+    font-size: 0.82rem;
+  }
+
+  .stage {
+    border-radius: 12px;
+  }
+
+  .gate {
+    padding: 16px;
+  }
+
+  .under {
+    margin-top: 14px;
+    gap: 8px;
+  }
+
+  .rng {
+    grid-template-columns: minmax(96px, 0.75fr) minmax(0, 1fr);
   }
 
   html {
-    scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 150px);
+    scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 112px);
+  }
+}
+
+@media (max-width: 360px) {
+  main {
+    padding-right: 14px;
+    padding-left: 14px;
+  }
+
+  .nav nav a {
+    padding-right: 6px;
+    padding-left: 6px;
+    font-size: 0.62rem;
+  }
+
+  .brand {
+    font-size: 0.88rem;
+  }
+
+  .hero-card {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .tagline::before,
+  .tagline::after {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) and (max-height: 500px) {
+  .hero {
+    min-height: 440px;
   }
 }
 
