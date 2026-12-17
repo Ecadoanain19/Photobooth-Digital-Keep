@@ -377,6 +377,7 @@ h3 {
   filter: drop-shadow(0 14px 22px rgba(60, 40, 20, 0.16));
 }
 
+.deco img,
 .deco svg {
   display: block;
   width: 100%;
@@ -987,4 +988,31 @@ video.rear {
   .scroll svg {
     animation: none;
   }
+}
+/* Word-by-word scroll reveal (GSAP) */
+.w {
+  display: inline-block;
+  will-change: opacity, transform;
+}
+
+/* Lenis smooth scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.step b {
+  transform-origin: left center;
 }

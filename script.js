@@ -850,3 +850,185 @@ if ("IntersectionObserver" in window) {
     }
   });
 }
+
+// Word-by-word text reveal with GSAP + ScrollTrigger
+(function () {
+  if (!window.gsap || !window.ScrollTrigger) {
+    return;
+  }
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    return;
+  }
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Split plain text into one inline-block span per word.
+  function splitWords(el) {
+    const wrap = document.createElement("span");
+    const words = el.textContent.trim().split(/\s+/);
+    const spans = words.map((word, i) => {
+      const span = document.createElement("span");
+      span.className = "w";
+      span.textContent = word;
+      wrap.append(span);
+      if (i < words.length - 1) {
+        wrap.append(" ");
+      }
+      return span;
+    });
+    el.textContent = "";
+    el.append(wrap);
+    return spans;
+  }
+
+  // Hero text plays once on load; everything else follows the scroll.
+  document.querySelectorAll(".hero h1, .hero .tagline").forEach((el) => {
+    gsap.from(splitWords(el), {
+      opacity: 0,
+      y: "0.5em",
+      duration: 0.6,
+      ease: "power2.out",
+      stagger: 0.08,
+      delay: 0.15,
+    });
+  });
+
+  document
+    .querySelectorAll(
+      ".block h2, .block .sub, .step h3, .step p, .kit-item h3, .kit-item p",
+    )
+    .forEach((el) => {
+      gsap.fromTo(
+        splitWords(el),
+        { opacity: 0.12, y: "0.4em" },
+        {
+          opacity: 1,
+          y: 0,
+          ease: "none",
+          stagger: 0.2,
+          duration: 0.5,
+          scrollTrigger: {
+            trigger: el,
+            start: "top 88%",
+            end: "bottom 55%",
+            scrub: true,
+          },
+        },
+      );
+    });
+
+  // Web fonts change text size, so recalculate trigger positions afterwards.
+  if (document.fonts) {
+    document.fonts.ready.then(() => ScrollTrigger.refresh());
+  }
+})();
+
+// Smooth scroll (Lenis) and card animations (Motion)
+(function () {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    return;
+  }
+
+  if (window.Lenis) {
+    const lenis = new Lenis({ lerp: 0.1 });
+    window.lenis = lenis;
+
+    // Keep ScrollTrigger in sync with Lenis' virtual scroll position.
+    if (window.gsap && window.ScrollTrigger) {
+      lenis.on("scroll", ScrollTrigger.update);
+      gsap.ticker.add((time) => lenis.raf(time * 1000));
+      gsap.ticker.lagSmoothing(0);
+    } else {
+      const loop = (time) => {
+        lenis.raf(time);
+        requestAnimationFrame(loop);
+      };
+      requestAnimationFrame(loop);
+    }
+
+    // In-page links scroll through Lenis, offset by the floating nav.
+    document.addEventListener("click", (event) => {
+      const link = event.target.closest('a[href^="#"]');
+      if (!link || event.defaultPrevented) {
+        return;
+      }
+      const id = link.getAttribute("href").slice(1);
+      const target = document.getElementById(id);
+      if (!target) {
+        return;
+      }
+      event.preventDefault();
+      const pad =
+        parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      lenis.scrollTo(target, { offset: id === "home" ? 0 : -pad, duration: 1.2 });
+      try {
+        history.pushState(null, "", "#" + id);
+      } catch (error) {}
+    });
+  }
+
+  if (!window.Motion) {
+    return;
+  }
+  const { animate, inView, hover, press, stagger } = window.Motion;
+  const spring = { type: "spring", stiffness: 300, damping: 22 };
+  const ease = [0.22, 1, 0.36, 1];
+
+  // Entrance: hero card on load, step and feature cards when scrolled into view.
+  const heroCard = document.querySelector(".hero-card");
+  if (heroCard) {
+    animate(
+      heroCard,
+      { opacity: [0, 1], y: [36, 0], scale: [0.96, 1] },
+      { duration: 0.8, ease },
+    );
+  }
+
+  document.querySelectorAll(".steps, .kit").forEach((group) => {
+    const cards = [...group.children];
+    cards.forEach((card) => {
+      card.style.opacity = 0;
+    });
+    inView(
+      group,
+      () => {
+        animate(
+          cards,
+          { opacity: [0, 1], y: [40, 0] },
+          { duration: 0.7, ease, delay: stagger(0.12) },
+        );
+      },
+      { margin: "0px 0px -12% 0px" },
+    );
+  });
+
+  // Hover (mouse and trackpad only) and press feedback.
+  hover(".hero-card", (el) => {
+    animate(el, { y: -4 }, spring);
+    return () => animate(el, { y: 0 }, spring);
+  });
+
+  hover(".kit-item", (el) => {
+    const demo = el.querySelector(".demo");
+    animate(demo, { y: -6, scale: 1.03 }, spring);
+    return () => animate(demo, { y: 0, scale: 1 }, spring);
+  });
+
+  hover(".step", (el) => {
+    const num = el.querySelector("b");
+    animate(num, { scale: 1.12 }, spring);
+    return () => animate(num, { scale: 1 }, spring);
+  });
+
+  hover(".cta", (el) => {
+    animate(el, { scale: 1.04 }, spring);
+    return () => animate(el, { scale: 1 }, spring);
+  });
+
+  press(".cta, .under .primary, #dl", (el) => {
+    if (el.disabled) {
+      return;
+    }
+    animate(el, { scale: 0.95 }, { duration: 0.15 });
+    return () => animate(el, { scale: el.matches(".cta:hover") ? 1.04 : 1 }, spring);
+  });
+})();
