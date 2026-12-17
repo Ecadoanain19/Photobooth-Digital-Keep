@@ -899,31 +899,22 @@ if ("IntersectionObserver" in window) {
     .forEach((el) => {
       gsap.fromTo(
         splitWords(el),
-        { opacity: 0, y: "0.4em" },
+        { opacity: 0.12, y: "0.4em" },
         {
           opacity: 1,
           y: 0,
-          ease: "power2.out",
+          ease: "none",
+          stagger: 0.2,
           duration: 0.5,
-          stagger: 0.05,
-          scrollTrigger: { trigger: el, start: "top 90%", once: true },
+          scrollTrigger: {
+            trigger: el,
+            start: "top 88%",
+            end: "bottom 55%",
+            scrub: true,
+          },
         },
       );
     });
-
-  // Chrome's page translation rewrites each word span separately, so while
-  // it is active just show every word instead of animating.
-  const showAll = new MutationObserver(() => {
-    if (/translated-/.test(document.documentElement.className)) {
-      showAll.disconnect();
-      gsap.killTweensOf(".w");
-      gsap.set(".w", { clearProps: "opacity,transform" });
-    }
-  });
-  showAll.observe(document.documentElement, {
-    attributes: true,
-    attributeFilter: ["class"],
-  });
 
   // Web fonts change text size, so recalculate trigger positions afterwards.
   if (document.fonts) {
