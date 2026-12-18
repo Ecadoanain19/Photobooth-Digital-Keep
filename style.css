@@ -54,7 +54,7 @@ html {
 body {
   margin: 0;
   background: var(--bg);
-  color: #6d1a36;
+  color: #000000;
   font-family: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
   line-height: 1.5;
 }
@@ -686,7 +686,7 @@ video.rear {
 
 .rng b {
   margin-left: 8px;
-  color: var(--ink);
+  color: #6d1a36;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
@@ -726,7 +726,7 @@ video.rear {
 
 .step b {
   display: block;
-  color: var(--accent);
+  color: #6D1A36;
   font-size: 3.5rem;
   font-weight: 300;
   line-height: 1;

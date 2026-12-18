@@ -892,6 +892,22 @@ if ("IntersectionObserver" in window) {
     });
   });
 
+  // Scroll range for one text block, in absolute scroll pixels.
+  // The reveal starts when the block enters the viewport and ends when it
+  // reaches the 55% line, but never later than the bottom of the page, so
+  // text near the page end always finishes revealing.
+  function revealRange(el) {
+    const max = ScrollTrigger.maxScroll(window);
+    const rect = el.getBoundingClientRect();
+    const top = rect.top + window.scrollY;
+    const bottom = rect.bottom + window.scrollY;
+    const vh = window.innerHeight;
+
+    const start = Math.max(0, Math.min(top - vh * 0.88, max - 40));
+    const end = Math.max(start + 40, Math.min(bottom - vh * 0.55, max - 2));
+    return { start, end };
+  }
+
   document
     .querySelectorAll(
       ".block h2, .block .sub, .step h3, .step p, .kit-item h3, .kit-item p",
@@ -908,13 +924,25 @@ if ("IntersectionObserver" in window) {
           duration: 0.5,
           scrollTrigger: {
             trigger: el,
-            start: "top 88%",
-            end: "bottom 55%",
+            start: () => revealRange(el).start,
+            end: () => revealRange(el).end,
             scrub: true,
+            invalidateOnRefresh: true,
           },
         },
       );
     });
+
+  // Page height changes after load (camera, strip canvas, images), so
+  // recalculate the ranges whenever the layout size changes.
+  if (window.ResizeObserver) {
+    let timer;
+    new ResizeObserver(() => {
+      clearTimeout(timer);
+      timer = setTimeout(() => ScrollTrigger.refresh(), 150);
+    }).observe(document.body);
+  }
+  window.addEventListener("load", () => ScrollTrigger.refresh());
 
   // Web fonts change text size, so recalculate trigger positions afterwards.
   if (document.fonts) {
